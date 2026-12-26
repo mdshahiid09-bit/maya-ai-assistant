@@ -14,7 +14,8 @@ import java.util.concurrent.TimeUnit
 class GeminiService(
     private val apiKey: String,
     private val systemPrompt: String,
-    private val phoneController: PhoneController
+    private val phoneController: PhoneController,
+    private val model: String = "gemini-2.5-flash"
 ) {
     private val client = OkHttpClient.Builder()
         .connectTimeout(30L, TimeUnit.SECONDS)
@@ -26,7 +27,8 @@ class GeminiService(
             return@withContext "Please configure your Gemini API Key in Settings first."
         }
 
-        val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=$apiKey"
+        val normalizedModel = model.removePrefix("models/")
+        val url = "https://generativelanguage.googleapis.com/v1beta/models/$normalizedModel:generateContent"
 
         val toolsJson = JSONArray().put(
             JSONObject().put("functionDeclarations", JSONArray()
@@ -56,6 +58,7 @@ class GeminiService(
 
         val request = Request.Builder()
             .url(url)
+            .header("x-goog-api-key", apiKey)
             .post(requestBodyJson.toString().toRequestBody("application/json".toMediaType()))
             .build()
 
@@ -78,8 +81,7 @@ class GeminiService(
                         val call = part.getJSONObject("functionCall")
                         val funcName = call.getString("name")
                         val args = call.optJSONObject("args") ?: JSONObject()
-                        val actionResult = executeAction(funcName, args)
-                        return@withContext actionResult
+                        return@withContext executeAction(funcName, args)
                     } else if (part.has("text")) {
                         return@withContext part.getString("text")
                     }

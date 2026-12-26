@@ -86,7 +86,7 @@ jobs:
         prerelease: false
         body: |
           ### Maya AI Personal Assistant (Free & Unlimited) 🚀
-          - Direct Google Gemini 1.5 Integration (Unlimited with your own free API Key)
+          - Direct Google Gemini 2.5 Flash Integration (use your own Google AI Studio API Key)
           - Realistic ElevenLabs Voices + Offline Android TTS Fallback
           - Full Hands-Free Phone Control (Android Accessibility & Intents)
           - No 10-minute timer paywall!

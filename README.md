@@ -1,12 +1,12 @@
 # Maya AI Assistant (Free & Unlimited) 🎙️📱
 
-**Maya Assistant** is an open-source, Jarvis-inspired personal voice assistant for Android. It connects directly to Google Gemini 1.5 and ElevenLabs, giving you full conversational AI and real phone automation with zero subscription fees, zero timers, and 100% privacy.
+**Maya Assistant** is an open-source, Jarvis-inspired personal voice assistant for Android. It connects directly to Google Gemini 2.5 Flash and ElevenLabs, giving you full conversational AI and real phone automation with zero subscription fees, zero timers, and 100% privacy.
 
 ---
 
 ## 🌟 Key Features
 
-* **⚡ Google Gemini 1.5 Intelligence:**
+* **⚡ Google Gemini 2.5 Flash Intelligence:**
   - Unlimited usage with your own free Google Gemini API Key.
   - Native function calling for direct phone execution.
 * **🗣️ Human-like ElevenLabs Voices:**
